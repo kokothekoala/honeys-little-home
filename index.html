@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honey's Little Home ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #fcebf0;
+  font-family: 'Nunito', sans-serif;
+  color: #795b55;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  background: #fffaf8;
+  border: 2px solid #f4d5df;
+  border-radius: 25px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 8px 25px #d9a9b633;
+}
+
+h1 {
+  color: #bd8294;
+  font-size: 27px;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #b49a96;
+  margin: 4px 0 18px;
+}
+
+.room {
+  background: linear-gradient(#fce0e9, #f9e9df);
+  border: 2px solid #f3d1d9;
+  border-radius: 20px;
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.window {
+  position: absolute;
+  top: 13px;
+  left: 16px;
+  background: #fff5ed;
+  border: 4px solid #dca9ae;
+  width: 65px;
+  height: 72px;
+  border-radius: 12px;
+  font-size: 27px;
+  padding-top: 15px;
+}
+
+.plant {
+  position: absolute;
+  top: 85px;
+  right: 20px;
+  font-size: 32px;
+}
+
+.dog {
+  font-size: 100px;
+  line-height: 1;
+  z-index: 2;
+  cursor: pointer;
+  animation: bounce 2s infinite ease-in-out;
+  filter: drop-shadow(0 5px 2px #a77c5a22);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 48px;
+  background: #e9c7ad;
+}
+
+.rug {
+  position: absolute;
+  bottom: 9px;
+  width: 170px;
+  height: 25px;
+  border-radius: 50%;
+  background: #f6bfcf;
+}
+
+.bed {
+  position: absolute;
+  bottom: 10px;
+  right: 18px;
+  font-size: 35px;
+  z-index: 2;
+}
+
+.name-tag {
+  background: white;
+  border: 1px solid #f1d6dc;
+  display: inline-block;
+  padding: 5px 17px;
+  border-radius: 20px;
+  margin-top: 10px;
+  font-weight: 900;
+  color: #bb8195;
+  font-size: 12px;
+}
+
+.message {
+  background: #fff0f4;
+  padding: 11px;
+  border-radius: 13px;
+  margin: 14px 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #b87c90;
+  min-height: 39px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.stat {
+  background: #fff2f3;
+  padding: 10px 5px;
+  border-radius: 13px;
+}
+
+.stat span {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 7px;
+  font-weight: 800;
+}
+
+.bar {
+  background: #f0dce0;
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 75%;
+  background: #d99bad;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+button {
+  border: none;
+  border-radius: 13px;
+  background: #f4d6e0;
+  color: #946475;
+  font-family: inherit;
+  font-weight: 900;
+  padding: 12px 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button:hover {
+  background: #eebdce;
+  transform: translateY(-2px);
+}
+
+.footer {
+  margin-top: 17px;
+  font-size: 11px;
+  color: #c3a3a4;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Honey's little home ♡</h1>
+<div class="subtitle">a little place for our favourite girl</div>
+
+<div class="room">
+  <div class="window">🌷</div>
+  <div class="plant">🪴</div>
+  <div class="dog" id="dog">🐶</div>
+  <div class="rug"></div>
+  <div class="bed">🧺</div>
+  <div class="floor"></div>
+</div>
+
+<div class="name-tag">♡ HONEY ♡</div>
+
+<div class="message" id="message">
+Hi! I'm Honey. Will you play with me? 🐾
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span>🍓 Hunger</span>
+    <div class="bar"><div class="fill" id="hunger"></div></div>
+  </div>
+  <div class="stat">
+    <span>💗 Happiness</span>
+    <div class="bar"><div class="fill" id="happiness"></div></div>
+  </div>
+  <div class="stat">
+    <span>💤 Energy</span>
+    <div class="bar"><div class="fill" id="energy"></div></div>
+  </div>
+</div>
+
+<div class="actions">
+  <button onclick="feedHoney()">🍓 Feed</button>
+  <button onclick="petHoney()">♡ Pet</button>
+  <button onclick="playHoney()">🎀 Play</button>
+  <button onclick="sleepHoney()">💤 Nap</button>
+  <button onclick="giveToy()">🧸 Toy</button>
+  <button onclick="cleanHoney()">🫧 Brush</button>
+</div>
+
+<div class="footer">made with love for Honey ♡</div>
+</div>
+
+<script>
+let hunger = 75;
+let happiness = 80;
+let energy = 85;
+
+function updateStats() {
+  document.getElementById("hunger").style.width = hunger + "%";
+  document.getElementById("happiness").style.width = happiness + "%";
+  document.getElementById("energy").style.width = energy + "%";
+}
+
+function message(text) {
+  document.getElementById("message").innerText = text;
+}
+
+function animateDog() {
+  const dog = document.getElementById("dog");
+  dog.style.transform = "scale(1.15) rotate(-5deg)";
+  setTimeout(() => dog.style.transform = "", 500);
+}
+
+function feedHoney() {
+  hunger = Math.min(100, hunger + 20);
+  happiness = Math.min(100, happiness + 5);
+  message("Yummy!! Thank you for my snack! 🍓");
+  animateDog();
+  updateStats();
+}
+
+function petHoney() {
+  happiness = Math.min(100, happiness + 12);
+  message("I love you!! *happy tail wags* 💗");
+  animateDog();
+  updateStats();
+}
+
+function playHoney() {
+  if (energy < 15) {
+    message("I'm a little sleepy... can we play later? 💤");
+    return;
+  }
+  happiness = Math.min(100, happiness + 18);
+  energy = Math.max(0, energy - 15);
+  hunger = Math.max(0, hunger - 8);
+  message("WOOF!! BEST DAY EVER!! 🎀");
+  animateDog();
+  updateStats();
+}
+
+function sleepHoney() {
+  energy = Math.min(100, energy + 25);
+  message("Zzz... dreaming about treats 💤");
+  updateStats();
+}
+
+function giveToy() {
+  happiness = Math.min(100, happiness + 15);
+  energy = Math.max(0, energy - 5);
+  message("MY FAVOURITE TOY!! 🧸");
+  animateDog();
+  updateStats();
+}
+
+function cleanHoney() {
+  happiness = Math.min(100, happiness + 8);
+  message("All clean and fluffy!! ✨");
+  animateDog();
+  updateStats();
+}
+
+updateStats();
+</script>
+</body>
+</html>
